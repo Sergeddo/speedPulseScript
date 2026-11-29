@@ -16,14 +16,14 @@ class Pulse():
             return None
         else:
             max_pulse=1/sqrt(self.frequency*self.mass*self.impedance)
-            return(max_pulse)
+            return max_pulse
 
     def nominal_pulse(self):
         if(self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
             nominal_pulse=1/sqrt(2*self.frequency*self.mass*self.impedance)
-            return(nominal_pulse)
+            return nominal_pulse
 
 class Delta():
     #for presenceControlBus
@@ -34,7 +34,7 @@ class Delta():
     def variation(self):
         if(self.measure_0!=0):
             delta=self.measure-self.measure_0
-            return(delta)
+            return delta
         else:
             return None
 
@@ -56,7 +56,7 @@ class Divergence():
             pdm=-self.tension/(2*self.mass*sqrt(self.frequency*self.mass*self.impedance))
             pdZ=-self.tension/(2*self.impedance*sqrt(self.frequency*self.mass*self.impedance))
             divergencew=pdV+pdf+pdm+pdZ
-            return(divergencew)
+            return divergencew
 
     def for_tension(self):
         if(self.speed==0 or self.frequency==0 or self.mass==0 or self.impedance==0):
@@ -67,7 +67,7 @@ class Divergence():
             pdm=(self.speed*sqrt(self.frequency*self.impedance))/(2*sqrt(self.mass))
             pdZ=(self.speed*sqrt(self.frequency*self.mass))/(2*sqrt(self.impedance))
             divergenceV=pdw+pdf+pdm+pdZ
-            return(divergenceV)
+            return divergenceV
 
     def for_frequency(self):
         if(self.speed==0 or self.tension==0 or self.mass==0 or self.impedance==0):
@@ -78,7 +78,7 @@ class Divergence():
             pdZ=-(self.tension**2)/(self.mass*self.impedance**2*self.speed**2)
             pdw=-(2*self.tension**2)/(self.mass*self.impedance*self.speed**3)
             divergencef=pdV+pdm+pdZ+pdw
-            return(divergencef)
+            return divergencef
 
     def for_mass(self):
         if(self.speed==0 or self.tension==0 or self.frequency==0 or self.impedance==0):
@@ -89,7 +89,7 @@ class Divergence():
             pdZ=-(self.tension**2)/(self.frequency*self.impedance**2*self.speed**2)
             pdw=-(2*self.tension**2)/(self.frequency*self.impedance*self.speed**3)
             divergencem=pdV+pdf+pdZ+pdw
-            return(divergencem)
+            return divergencem
 
     def for_impedance(self):
         if(self.speed==0 or self.tension==0 or self.frequency==0 or self.mass==0):
@@ -100,4 +100,4 @@ class Divergence():
             pdm=-(self.tension**2)/(self.frequency*self.mass**2*self.speed**2)
             pdw=-(2*self.tension**2)/(self.frequency*self.mass*self.speed**3)
             divergenceZ=pdV+pdm+pdf+pdw
-            return(divergenceZ)
+            return divergenceZ
