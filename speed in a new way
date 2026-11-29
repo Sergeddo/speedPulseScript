@@ -11,7 +11,7 @@ class Pulse():
         self.mass=m
         self.impedance=Z
 
-    def max_pulse_per_unit_voltage(self):
+    def max_pulse(self):
         if(self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
