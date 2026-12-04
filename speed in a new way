@@ -1,11 +1,11 @@
 # arriving earlier than when you departed is prohibited, otherwise paradoxes occour;
 # backend hardware should always be "symmetrical" to frontend software;
 # this is just a sketch written in python programming language;
-# speed per unit voltage: w/V=1/sqrt(f*m*Z) with (f,m,Z) as a (x,y,z) space;
 
 from math import sqrt
 
 class Speed():
+#referred to a unit of volt [V]
     def __init__(self, f, m, Z):
         self.frequency=f
         self.mass=m
@@ -26,6 +26,7 @@ class Speed():
             return nominal_s
 
 class Pulse():
+#referred to a unit of volt [V]
     def __init__(self, f, I, Z):
         self.frequency=f
         self.moment_of_inertia_of_a_mass=I
