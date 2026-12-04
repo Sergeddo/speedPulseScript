@@ -1,28 +1,48 @@
 # arriving earlier than when you departed is prohibited, otherwise paradoxes occour;
 # backend hardware should always be "symmetrical" to frontend software;
 # this is just a sketch written in python programming language;
-# speed pulse per unit voltage: w/V=1/sqrt(f*m*Z) with (f,m,Z) as a (x,y,z) space;
+# speed per unit voltage: w/V=1/sqrt(f*m*Z) with (f,m,Z) as a (x,y,z) space;
 
 from math import sqrt
 
-class Pulse():
+class Speed():
     def __init__(self, f, m, Z):
         self.frequency=f
         self.mass=m
         self.impedance=Z
 
-    def max_pulse(self):
+    def max_speed(self):
         if(self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
-            max_pulse=1/sqrt(self.frequency*self.mass*self.impedance)
+            max_s=1/sqrt(self.frequency*self.mass*self.impedance)
+            return max_s
+
+    def nominal_speed(self):
+        if(self.frequency==0 or self.mass==0 or self.impedance==0):
+            return None
+        else:
+            nominal_s=1/sqrt(2*self.frequency*self.mass*self.impedance)
+            return nominal_s
+
+class Pulse():
+    def __init__(self, f, I, Z):
+        self.frequency=f
+        self.moment_of_inertia_of_a_mass=I
+        self.impedance=Z
+
+    def max_speed(self):
+        if(self.frequency==0 or self.moment_of_inertia_of_a_mass==0 or self.impedance==0):
+            return None
+        else:
+            max_pulse=1/sqrt(self.frequency*self.moment_of_inertia_of_a_mass*self.impedance)
             return max_pulse
 
-    def nominal_pulse(self):
-        if(self.frequency==0 or self.mass==0 or self.impedance==0):
+    def nominal_speed(self):
+        if(self.frequency==0 or self.self.moment_of_inertia_of_a_mass==0 or self.impedance==0):
             return None
         else:
-            nominal_pulse=1/sqrt(2*self.frequency*self.mass*self.impedance)
+            nominal_pulse=1/sqrt(2*self.frequency*self.moment_of_inertia_of_a_mass*self.impedance)
             return nominal_pulse
 
 class Delta():
