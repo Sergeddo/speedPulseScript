@@ -1,7 +1,7 @@
-# I update this script once in a while
+# I update this script once in a while;
 # backend hardware should always be "symmetrical" to frontend software;
 # this is just a sketch written in python programming language;
-# this script derives physical relations from: speed=voltage/sqrt(frequency*mass*impedance)
+# this script derives physical relations from: speed=voltage/sqrt(frequency*mass*impedance);
 
 from math import sqrt
 
