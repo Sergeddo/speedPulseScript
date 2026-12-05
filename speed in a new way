@@ -5,13 +5,14 @@
 from math import sqrt
 
 class Speed():
-#referred to a unit of volt [V]
+    #referred to a unit of volt [V]
     def __init__(self, f, m, Z):
         self.frequency=f
         self.mass=m
         self.impedance=Z
 
     def max_speed(self):
+        #considered in an infinetely small time interval
         if(self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
@@ -19,6 +20,7 @@ class Speed():
             return max_s
 
     def nominal_speed(self):
+        #with an averaged energy conversion
         if(self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
@@ -26,13 +28,14 @@ class Speed():
             return nominal_s
 
 class Pulse():
-#referred to a unit of volt [V]
+    #referred to a unit of volt [V]
     def __init__(self, f, I, Z):
         self.frequency=f
         self.moment_of_inertia_of_a_mass=I
         self.impedance=Z
 
     def max_speed(self):
+        #considered in an infinetely small time interval
         if(self.frequency==0 or self.moment_of_inertia_of_a_mass==0 or self.impedance==0):
             return None
         else:
@@ -40,14 +43,39 @@ class Pulse():
             return max_pulse
 
     def nominal_speed(self):
+        #with an averaged energy conversion
         if(self.frequency==0 or self.self.moment_of_inertia_of_a_mass==0 or self.impedance==0):
             return None
         else:
             nominal_pulse=1/sqrt(2*self.frequency*self.moment_of_inertia_of_a_mass*self.impedance)
             return nominal_pulse
 
+class LinearForce():
+    #emerging from laplace's law F=l*I*B and s=V/sqrt(f*m*Z)
+    def __init__(self, I, f, m, Z)
+        self.current=I
+        self.frequency=f
+        self.mass=m
+        self.impedance=Z
+
+    def max_force(self):
+        #considered in an infinetely small time interval
+        if(self.current==0 or self.frequency==0 or self.mass==0 or self.impedance==0):
+            return None
+        else:
+            max_f=self.current*sqrt(self.frequency*self.mass*self.impedance)
+            return max_f
+
+    def nominal_force():
+        #with an averaged energy conversion
+        if(self.current==0 or self.frequency==0 or self.mass==0 or self.impedance==0):
+            return None
+        else:
+            nominal_f=self.current*sqrt(self.frequency*self.mass*self.impedance)
+            return nominal_f
+    
 class Delta():
-    #for presenceControlBus
+    #for a fast recall of differences in values
     def __init__(self, measure_0, measure):
         self.measure_0=measure_0
         self.measure=measure
@@ -60,46 +88,24 @@ class Delta():
             return None
 
 class Divergence():
-    #for nominalControlBus
-    def __init__(self, w, V, f, m, Z):
+    #for dimension analysis, frequency is not present because it has no practical sense in divergence
+    def __init__(self, s, V, f, m, Z):
         self.tension=V
-        self.speed=w
+        self.speed=s
         self.frequency=f
         self.mass=m
         self.impedance=Z
-
-    def for_speed(self):
-        if(self.tension==0 or self.frequency==0 or self.mass==0 or self.impedance==0):
-            return None
-        else:
-            pdV=1/sqrt(self.frequency*self.mass*self.impedance)
-            pdf=-self.tension/(2*self.frequency*sqrt(self.frequency*self.mass*self.impedance))
-            pdm=-self.tension/(2*self.mass*sqrt(self.frequency*self.mass*self.impedance))
-            pdZ=-self.tension/(2*self.impedance*sqrt(self.frequency*self.mass*self.impedance))
-            divergencew=pdV+pdf+pdm+pdZ
-            return divergencew
 
     def for_tension(self):
         if(self.speed==0 or self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
-            pdw=sqrt(self.frequency*self.mass*self.impedance)
+            pds=sqrt(self.frequency*self.mass*self.impedance)
             pdf=(self.speed*sqrt(self.mass*self.impedance))/(2*sqrt(self.frequency))
             pdm=(self.speed*sqrt(self.frequency*self.impedance))/(2*sqrt(self.mass))
             pdZ=(self.speed*sqrt(self.frequency*self.mass))/(2*sqrt(self.impedance))
-            divergenceV=pdw+pdf+pdm+pdZ
+            divergenceV=pds+pdf+pdm+pdZ
             return divergenceV
-
-    def for_frequency(self):
-        if(self.speed==0 or self.tension==0 or self.mass==0 or self.impedance==0):
-            return None
-        else:
-            pdV=(2*self.tension)/(self.mass*self.impedance*self.speed**2)
-            pdm=-(self.tension**2)/(self.mass**2*self.impedance*self.speed**2)
-            pdZ=-(self.tension**2)/(self.mass*self.impedance**2*self.speed**2)
-            pdw=-(2*self.tension**2)/(self.mass*self.impedance*self.speed**3)
-            divergencef=pdV+pdm+pdZ+pdw
-            return divergencef
 
     def for_mass(self):
         if(self.speed==0 or self.tension==0 or self.frequency==0 or self.impedance==0):
@@ -108,8 +114,8 @@ class Divergence():
             pdV=(2*self.tension)/(self.frequency*self.impedance*self.speed**2)
             pdf=-(self.tension**2)/(self.frequency**2*self.impedance*self.speed**2)
             pdZ=-(self.tension**2)/(self.frequency*self.impedance**2*self.speed**2)
-            pdw=-(2*self.tension**2)/(self.frequency*self.impedance*self.speed**3)
-            divergencem=pdV+pdf+pdZ+pdw
+            pds=-(2*self.tension**2)/(self.frequency*self.impedance*self.speed**3)
+            divergencem=pdV+pdf+pdZ+pds
             return divergencem
 
     def for_impedance(self):
