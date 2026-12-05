@@ -88,7 +88,7 @@ class Delta():
             return None
 
 class Divergence():
-    #for dimension analysis, frequency is not present because it has no practical sense in divergence
+    #for dimension analysis, "for_frequency" is not present because it has no practical sense in divergence
     def __init__(self, s, V, f, m, Z):
         self.tension=V
         self.speed=s
