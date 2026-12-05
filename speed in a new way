@@ -1,4 +1,4 @@
-# arriving earlier than departion is prohibited, otherwise paradoxes occour;
+# I update this script once in a while
 # backend hardware should always be "symmetrical" to frontend software;
 # this is just a sketch written in python programming language;
 # this script derives physical relations from: speed=voltage/sqrt(frequency*mass*impedance)
