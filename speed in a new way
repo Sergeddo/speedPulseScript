@@ -1,65 +1,48 @@
 # arriving earlier than when you departed is prohibited, otherwise paradoxes occour;
 # backend hardware should always be "symmetrical" to frontend software;
 # this is just a sketch written in python programming language;
+# this script derives physical relations from: speed=voltage/sqrt(frequency*mass*impedance)
 
 from math import sqrt
 
 class Speed():
-    #referred to a unit of volt [V]
-    def __init__(self, f, m, Z):
+    #speed=voltage/sqrt(frequency*mass*impedance)
+    def __init__(self, V, f, m, Z):
+        self.voltage=V
         self.frequency=f
         self.mass=m
         self.impedance=Z
 
-    def max_speed(self):
-        #considered in an infinetely small time interval or resonant modes
-        if(self.frequency==0 or self.mass==0 or self.impedance==0):
-            return None
-        else:
-            max_s=1/sqrt(self.frequency*self.mass*self.impedance)
-            return max_s
-
     def nominal_speed(self):
-        #with an averaged energy conversion
         if(self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
-            nominal_s=1/sqrt(2*self.frequency*self.mass*self.impedance)
+            nominal_s=self.voltage/sqrt(self.frequency*self.mass*self.impedance)
             return nominal_s
-
+        
 class Pulse():
-    #referred to a unit of volt [V]
-    def __init__(self, f, I, Z):
+    def __init__(self, V, f, I, Z):
+        self.voltage=V
         self.frequency=f
         self.moment_of_inertia_of_a_mass=I
         self.impedance=Z
 
-    def max_speed(self):
-        #considered in an infinetely small time interval or resonant modes
-        if(self.frequency==0 or self.moment_of_inertia_of_a_mass==0 or self.impedance==0):
-            return None
-        else:
-            max_pulse=1/sqrt(self.frequency*self.moment_of_inertia_of_a_mass*self.impedance)
-            return max_pulse
-
-    def nominal_speed(self):
-        #with an averaged energy conversion
+    def nominal_pulse(self):
         if(self.frequency==0 or self.self.moment_of_inertia_of_a_mass==0 or self.impedance==0):
             return None
         else:
-            nominal_pulse=1/sqrt(2*self.frequency*self.moment_of_inertia_of_a_mass*self.impedance)
-            return nominal_pulse
+            nominal_p=self.voltage/sqrt(self.frequency*self.moment_of_inertia_of_a_mass*self.impedance)
+            return nominal_p
 
 class LinearForce():
-    #emerging from laplace's law F=l*I*B and my s=V/sqrt(f*m*Z)
-    def __init__(self, I, f, m, Z)
+    #emerging from laplace's law F=l*I*B and s=V/sqrt(f*m*Z)
+    def __init__(self, I, f, m, Z):
         self.current=I
         self.frequency=f
         self.mass=m
         self.impedance=Z
 
     def max_force(self):
-        #considered in an infinetely small time interval or resonant modes
         if(self.current==0 or self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
@@ -67,7 +50,6 @@ class LinearForce():
             return max_f
 
     def nominal_force():
-        #with an averaged energy conversion
         if(self.current==0 or self.frequency==0 or self.mass==0 or self.impedance==0):
             return None
         else:
@@ -88,7 +70,7 @@ class Delta():
             return None
 
 class Divergence():
-    #for dimension analysis, "for_frequency" is not present because it has no practical sense in divergence
+    #for dimension analysis, frequency is not present because it has no practical sense in divergence
     def __init__(self, s, V, f, m, Z):
         self.tension=V
         self.speed=s
