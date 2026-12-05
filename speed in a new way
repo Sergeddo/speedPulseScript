@@ -1,4 +1,4 @@
-# arriving earlier than when you departed is prohibited, otherwise paradoxes occour;
+# arriving earlier than departion is prohibited, otherwise paradoxes occour;
 # backend hardware should always be "symmetrical" to frontend software;
 # this is just a sketch written in python programming language;
 # this script derives physical relations from: speed=voltage/sqrt(frequency*mass*impedance)
