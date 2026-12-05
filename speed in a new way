@@ -34,7 +34,7 @@ class Pulse():
             return nominal_p
 
 class LinearForce():
-    #emerging from laplace's law F=l*I*B and s=V/sqrt(f*m*Z)
+    #emerging by combining with laplace's law F=l*I*B
     def __init__(self, I, f, m, Z):
         self.current=I
         self.frequency=f
