@@ -6,7 +6,6 @@
 from math import sqrt
 
 class Speed():
-    #speed=voltage/sqrt(frequency*mass*impedance)
     def __init__(self, V, f, m, Z):
         self.voltage=V
         self.frequency=f
